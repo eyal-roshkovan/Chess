@@ -9,7 +9,6 @@ Bishop::Bishop(Player *player, Color color, char sign, int row, int col)
 
 bool Bishop::isLegalMove(const Position &position, const ColorCheckFunc &getColorAtPos) const
 {
-    std::cout << (abs(position.row - _position.row) == abs(position.col - _position.col) && getColorAtPos(position) != _color) << std::endl;
     return abs(position.row - _position.row) == abs(position.col - _position.col) && getColorAtPos(position) != _color;
 }
 

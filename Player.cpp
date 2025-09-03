@@ -44,9 +44,6 @@ bool Player::isThreateningOtherKing(const Position &otherKingPos, const ColorChe
 {
 	for (const auto &piece : *_myPieces)
 	{
-		if (piece->getSign() == 'B' || piece->getSign() == 'b') // Skip bishops
-			std::cout << "";
-
 		if (piece->isThreateningKing(otherKingPos, getColorAtPos))
 		{
 			return true;
