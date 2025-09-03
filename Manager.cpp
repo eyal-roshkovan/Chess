@@ -90,7 +90,6 @@ int Manager::playMove(string move)
 	if (_otherPlayer->isThreateningOtherKing(_currPlayer->getKing()->getPosition(), [this](Position pos)
 											 { return this->_brd->getColorAtPos(pos.row, pos.col); }))
 	{
-		_brd->print();
 		// if chess undo the last move
 		_brd->undoLastMove();
 
@@ -126,8 +125,6 @@ void Manager::playGame()
 
 		_pipe.sendMessageToGraphics(msgToGraphics); // send the board string
 
-		_brd->print();
-
 		// get message from graphics
 		string msgFromGraphics = _pipe.getMessageFromGraphics();
 
@@ -141,8 +138,6 @@ void Manager::playGame()
 
 			// return result to graphics
 			_pipe.sendMessageToGraphics(msgToGraphics);
-
-			_brd->print();
 
 			// get message from graphics
 			msgFromGraphics = _pipe.getMessageFromGraphics();

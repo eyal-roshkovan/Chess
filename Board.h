@@ -16,11 +16,9 @@ class Board
 public:
 	Board(Player *, Player *);
 	~Board();
-	void print() const;
 	void getString(char res[]) const;
 	bool isPieceOfPlayer(int row, int col, Player *pl) const;
 	bool tryMove(int srcRow, int srcCol, int dstRow, int dstCol) const;
-	Piece **getBoard() const;
 	void Move(int srcRow, int srcCol, int dstRow, int dstCol);
 	void undoLastMove();
 	Color getColorAtPos(int row, int col) const;
@@ -32,5 +30,5 @@ private:
 	int _lastSrcCol;
 	int _lastDstRow;
 	int _lastDstCol;
-	Piece* lastPiece;
+	Piece *lastPiece;
 };

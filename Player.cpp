@@ -9,6 +9,8 @@ Player::Player(King *myKing) : _myKing(myKing), _myPieces(new std::vector<Piece 
 
 Player::~Player()
 {
+	delete _myPieces;
+    _myPieces = nullptr;
 }
 
 Color Player::getColor() const

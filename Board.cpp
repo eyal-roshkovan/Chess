@@ -83,12 +83,19 @@ Board::Board(Player *p1, Player *p2)
 
 Board::~Board()
 {
-    // empty destructor (ownership/cleanup not handled here)
-}
-
-void Board::print() const
-{
-    // empty implementation
+    for (int r = 0; r < BOARD_SIZE; ++r)
+    {
+        for (int c = 0; c < BOARD_SIZE; ++c)
+        {
+            if (_brd[r][c] != nullptr)
+                delete _brd[r][c];
+        }
+    }
+    if (lastPiece != nullptr)
+    {
+        delete lastPiece;
+        lastPiece = nullptr;
+    }
 }
 
 void Board::getString(char res[]) const
@@ -114,12 +121,6 @@ bool Board::tryMove(int srcRow, int srcCol, int dstRow, int dstCol) const
     };
     return _brd[srcRow][srcCol]->isLegalMove(Position{dstRow, dstCol}, colorCheck) &&
            _brd[srcRow][srcCol]->isWayFree(Position{dstRow, dstCol}, colorCheck);
-}
-
-Piece **Board::getBoard() const
-{
-    // no contiguous Piece** backing available; return nullptr as empty implementation
-    return nullptr;
 }
 
 void Board::Move(int srcRow, int srcCol, int dstRow, int dstCol)
